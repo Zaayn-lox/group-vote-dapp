@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  --shadow-center: 0 0 12px -2px rgb(0 0 0 / 0.05);
+  --animate-pulse-fast: pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@plugin "daisyui" {
+  themes:
+    light,
+    dark --prefersdark;
+}
+
+@plugin "daisyui/theme" {
+  name: "light";
+
+  --color-primary: #93bbfb;
+  --color-primary-content: #212638;
+  --color-secondary: #dae8ff;
+  --color-secondary-content: #212638;
+  --color-accent: #93bbfb;
+  --color-accent-content: #212638;
+  --color-neutral: #212638;
+  --color-neutral-content: #ffffff;
+  --color-base-100: #ffffff;
+  --color-base-200: #f4f8ff;
+  --color-base-300: #dae8ff;
+  --color-base-content: #212638;
+  --color-info: #93bbfb;
+  --color-success: #34eeb6;
+  --color-warning: #ffcf72;
+  --color-error: #ff8863;
+
+  --radius-field: 0rem;
+  --radius-box: 0rem;
+  --radius-selector: 0rem;
+
+  --tt-tailw: 6px;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+
+  --color-primary: #212638;
+  --color-primary-content: #f9fbff;
+  --color-secondary: #323f61;
+  --color-secondary-content: #f9fbff;
+  --color-accent: #4969a6;
+  --color-accent-content: #f9fbff;
+  --color-neutral: #f9fbff;
+  --color-neutral-content: #385183;
+  --color-base-100: #385183;
+  --color-base-200: #2a3655;
+  --color-base-300: #212638;
+  --color-base-content: #f9fbff;
+  --color-info: #385183;
+  --color-success: #34eeb6;
+  --color-warning: #ffcf72;
+  --color-error: #ff8863;
+
+  --radius-field: 0rem;
+  --radius-box: 0rem;
+  --radius-selector: 0rem;
+
+  --tt-tailw: 6px;
+  --tt-bg: var(--color-primary);
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+
+  p {
+    margin: 1rem 0;
+  }
+
+  body {
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin-bottom: 0.5rem;
+    line-height: 1;
+  }
+}
+
+:root,
+[data-theme] {
+  background: var(--color-base-200);
+}
+
+.btn {
+  box-shadow: none;
+}
+
+.link {
+  text-underline-offset: 2px;
+}
+
+.link:hover {
+  opacity: 80%;
+}
+  
+
+.vote-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  padding: 1rem clamp(1rem, 5vw, 4rem);
+  border-bottom: 1px solid #d5dad3;
+  background: #fff;
+  color: #17211b;
+}
+
+.vote-brand { font-size: 1.3rem; font-weight: 800; text-decoration: none; }
+.vote-header nav { display: flex; gap: 1rem; }
+.vote-header nav a { padding-block: .4rem; text-decoration: none; }
+.vote-header nav a[aria-current="page"] { border-bottom: 2px solid #245e43; }
+.vote-wallet { display: flex; align-items: center; gap: .5rem; margin-left: auto; }
+.vote-page { width: min(100% - 2rem, 790px); margin: clamp(2rem, 7vw, 5rem) auto; color: #17211b; }
+.vote-page h1 { font-size: clamp(2rem, 5vw, 3.8rem); line-height: 1.1; font-weight: 800; }
+.vote-page h2 { font-size: clamp(1.2rem, 3vw, 1.75rem); font-weight: 750; line-height: 1.2; margin-bottom: 1.15rem; }
+.vote-eyebrow { color: #245e43; font-size: .9rem; font-weight: 700; }
+.vote-description { color: #46564c; }
+.vote-card { margin-top: 1.5rem; padding: clamp(1.25rem, 4vw, 2rem); background: #fff; border: 1px solid #d5dad3; border-radius: 1rem; }
+.vote-numbers, .vote-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.vote-numbers > div { background: #edf5ef; border-radius: .6rem; padding: .8rem 1rem; }
+.vote-numbers > div:nth-child(2) { background: #f5eee7; }
+.vote-numbers p { margin: 0; }
+.vote-numbers strong { font-size: 2.4rem; }
+.vote-progress { height: .55rem; margin-top: 1rem; overflow: hidden; border-radius: .5rem; background: #b96c57; }
+.vote-progress span { height: 100%; display: block; background: #347655; }
+.vote-primary { display: inline-block; padding: .65rem 1rem; border-radius: .5rem; background: #245e43; color: #fff; font-weight: 700; text-decoration: none; }
+.vote-primary:disabled { opacity: .55; cursor: not-allowed; }
+.vote-primary:not(:disabled):hover { background: #183e2d; }
+.vote-address { overflow-wrap: anywhere; font-family: monospace; font-size: .93rem; }
+.vote-note { color: #46564c; }
+.vote-choices { margin-bottom: 1rem; }
+.vote-choices legend { padding-bottom: .45rem; }
+.vote-choices label { display: flex; gap: .55rem; align-items: center; padding: .65rem .8rem; border: 1px solid #c7d1c9; border-radius: .5rem; cursor: pointer; }
+.vote-choices input { accent-color: #245e43; }
+.vote-status { margin-top: 1rem; padding: .65rem .85rem; border-radius: .5rem; background: #edf5ef; }
+.vote-error { background: #fce9e5; }
+.vote-loading { background: #f0eee3; }
+.vote-back { display: inline-block; margin-top: 1rem; color: #245e43; }
+.vote-footer { padding: .8rem 1rem; text-align: center; color: #46564c; font-size: .85rem; }
